@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Store screenshots: setup, a test photo, and a real wrong-PIN capture on the emulator.
+set -x
+OUT=screenshots; mkdir -p "$OUT"
+PKG=com.piisoft.upecfacerecognition
+UI="python3 tools/ui.py"
+adb install -r "$(find out -name '*.apk' | head -1)"
+shot() { sleep "${2:-3}"; adb exec-out screencap -p > "$OUT/$1.png"; }
+adb shell settings put system screen_off_timeout 1800000
+adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1
+shot 01_disclosure 6
+$UI tap-text "understand"; shot 02_setup 3
+# Grant everything the way the user would in the setup steps.
+for p in CAMERA ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION POST_NOTIFICATIONS; do adb shell pm grant $PKG android.permission.$p; done
+adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow
+adb shell dpm set-active-admin $PKG/.AdminReceiver
+adb emu geo fix -0.1278 51.5074
+adb shell am force-stop $PKG; adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1; sleep 5
+$UI tap-cls Switch; shot 03_ready 3
+$UI tap-text "test photo"; sleep 12
+$UI tap-text "Intruder photos"; shot 04_photos 4
+adb shell input keyevent KEYCODE_BACK; sleep 1
+# Real flow: set a PIN, lock, enter wrong PINs.
+adb shell locksettings set-pin 1234
+adb shell input keyevent KEYCODE_POWER; sleep 3
+adb shell input keyevent KEYCODE_WAKEUP; sleep 2
+adb shell input swipe 540 1800 540 600 300; sleep 2
+for i in 1 2; do adb shell input text 0000; adb shell input keyevent KEYCODE_ENTER; sleep 4; done
+sleep 12
+adb shell input text 1234; adb shell input keyevent KEYCODE_ENTER; sleep 4
+adb shell locksettings clear --old 1234
+adb shell am start -n $PKG/.PhotosActivity; shot 05_photos_after_unlock 4
+adb shell cmd statusbar expand-notifications; shot 06_notification 3
+adb shell cmd statusbar collapse
+ls -la "$OUT"

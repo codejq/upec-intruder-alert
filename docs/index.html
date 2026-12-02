@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anti Theft Intruder Alert</title>
+<meta name="description" content="Photo and location of whoever tries to unlock your phone, emailed to you.">
+<link rel="icon" href="icon.png">
+<style>
+  :root{--b:#1E2A38;--a:#E5533D;--t:#1C2530;--m:#5E6B78}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--t);background:#F5F6F8;line-height:1.6}
+  header{background:var(--b);color:#fff;text-align:center;padding:56px 20px 64px}
+  header img{width:104px;height:104px;border-radius:24px} h1{margin:14px 0 6px;font-size:2rem}
+  header p{margin:0 auto;max-width:560px;color:#C9D1DB;font-size:1.1rem}
+  .btns{margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:600}
+  .p{background:var(--a);color:#1C2530} .s{background:transparent;color:#fff;border:2px solid #C9D1DB}
+  main{max-width:960px;margin:0 auto;padding:40px 20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{background:#fff;border:1px solid #E1E5EA;border-radius:16px;padding:20px}
+  .card h3{margin:0 0 6px;color:var(--b)} .card p{margin:0;color:var(--m)}
+  .shots{display:flex;gap:16px;overflow-x:auto;padding:24px 0} .shots img{height:420px;border-radius:16px;border:1px solid #E1E5EA}
+  footer{text-align:center;color:var(--m);padding:32px 20px;font-size:.9rem} footer a{color:var(--b)}
+</style>
+</head>
+<body>
+<header>
+  <img src="icon.png" alt="Intruder Alert icon">
+  <h1>Anti Theft Intruder Alert</h1>
+  <p>Find out who tried to unlock your phone: after wrong PIN or pattern attempts, get their photo and the phone's location by email.</p>
+  <div class="btns">
+    <a class="btn p" href="https://play.google.com/store/apps/details?id=com.piisoft.upecfacerecognition">Google Play</a>
+    <a class="btn s" href="privacy.html">Privacy policy</a>
+  </div>
+</header>
+<main>
+  <div class="grid">
+    <div class="card"><h3>Wrong unlock = photo</h3><p>After 1, 2 or 3 wrong attempts, the front camera takes one photo over the lock screen.</p></div>
+    <div class="card"><h3>Location + email</h3><p>The photo and a map link are emailed to you through your own Gmail, Outlook or any email account.</p></div>
+    <div class="card"><h3>Transparent</h3><p>A notification every time, a list of all photos, and protection you can turn off any time. No face recognition.</p></div>
+    <div class="card"><h3>Private</h3><p>Photos stay on your phone. No servers of ours, no ads, no tracking.</p></div>
+  </div>
+  <div class="shots" id="shots"></div>
+</main>
+<footer>© Quantum Billing, LLC (quantum-billing.com) · <a href="privacy.html">Privacy policy</a> · <a href="mailto:mali@qb-solutions.us">mali@qb-solutions.us</a></footer>
+<script>
+  ['01','02','03','04'].forEach(n=>{const i=new Image();i.src='screenshots/'+n+'.png';i.alt='Screenshot';i.onload=()=>document.getElementById('shots').appendChild(i)});
+</script>
+</body>
+</html>

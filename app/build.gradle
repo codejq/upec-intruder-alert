@@ -1,0 +1,64 @@
+plugins { id 'com.android.application' }
+
+// Signing comes from CI environment variables (GitHub secrets): the original
+// app key, so Google Play accepts this as an update.
+def ksPath = System.getenv('KEYSTORE_PATH')
+def vc = (System.getenv('VERSION_CODE') ?: '1') as int
+
+android {
+    namespace 'com.piisoft.upecfacerecognition'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.piisoft.upecfacerecognition'
+        minSdk 24
+        targetSdk 36
+        // Must stay above the last Play release (1.1).
+        versionCode 20000 + vc
+        versionName '2.0.0'
+    }
+
+    signingConfigs {
+        release {
+            if (ksPath) {
+                storeFile file(ksPath)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD') ?: System.getenv('KEYSTORE_PASSWORD')
+                storeType System.getenv('KEYSTORE_TYPE') ?: 'jks'
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ksPath ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packaging {
+        resources { excludes += ['META-INF/LICENSE.md', 'META-INF/NOTICE.md', 'META-INF/LICENSE', 'META-INF/NOTICE'] }
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.activity:activity:1.9.3'
+    implementation 'androidx.core:core:1.13.1'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.lifecycle:lifecycle-runtime:2.8.7'
+    implementation 'androidx.work:work-runtime:2.10.0'
+    implementation 'androidx.camera:camera-core:1.4.1'
+    implementation 'com.google.guava:listenablefuture:1.0'
+    implementation 'androidx.camera:camera-camera2:1.4.1'
+    implementation 'androidx.camera:camera-lifecycle:1.4.1'
+    implementation 'com.sun.mail:android-mail:1.6.7'
+    implementation 'com.sun.mail:android-activation:1.6.7'
+}
