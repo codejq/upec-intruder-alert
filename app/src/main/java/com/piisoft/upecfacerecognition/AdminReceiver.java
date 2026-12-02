@@ -7,6 +7,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.UserHandle;
 import android.provider.Settings;
+import android.util.Log;
 
 /** Device admin with only the "watch-login" policy: tells us about wrong unlock attempts. */
 public class AdminReceiver extends DeviceAdminReceiver {
@@ -20,6 +21,7 @@ public class AdminReceiver extends DeviceAdminReceiver {
 
     @Override public void onPasswordFailed(Context context, Intent intent, UserHandle user) {
         Prefs prefs = new Prefs(context);
+        Log.i("Intruder", "password failed; protection=" + prefs.enabled());
         if (!prefs.enabled()) return;
         int failed = 1;
         try {
@@ -29,6 +31,7 @@ public class AdminReceiver extends DeviceAdminReceiver {
         if (failed < prefs.threshold()) return;
         // Only once per streak of wrong attempts (threshold, then every 3 more).
         if (failed > prefs.threshold() && (failed - prefs.threshold()) % 3 != 0) return;
+        Log.i("Intruder", "failed=" + failed + " threshold=" + prefs.threshold() + " overlay=" + Settings.canDrawOverlays(context));
         if (!Settings.canDrawOverlays(context)) return;
         Intent i = new Intent(context, CaptureActivity.class)
                 .putExtra(CaptureActivity.EXTRA_ATTEMPTS, failed)

@@ -5,7 +5,9 @@ OUT=screenshots; mkdir -p "$OUT"
 PKG=com.piisoft.upecfacerecognition
 UI="python3 tools/ui.py"
 adb install -r "$(find out -name '*.apk' | head -1)"
-shot() { sleep "${2:-3}"; adb exec-out screencap -p > "$OUT/$1.png"; }
+anr() { python3 tools/ui.py tap-exact "Wait" >/dev/null 2>&1 || true; }
+shot() { sleep "${2:-3}"; anr; adb exec-out screencap -p > "$OUT/$1.png"; }
+sleep 30; anr
 adb shell settings put system screen_off_timeout 1800000
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1
 shot 01_disclosure 6
@@ -25,6 +27,7 @@ adb shell input swipe 540 1700 540 600 300; sleep 1
 $UI tap-exact "Intruder photos"; shot 04_photos 4
 adb shell input keyevent KEYCODE_BACK; sleep 1
 adb logcat -c
+anr
 # Real flow: set a PIN, lock, enter wrong PINs.
 adb shell locksettings set-pin 1234
 adb shell input keyevent KEYCODE_SLEEP; sleep 4
@@ -36,7 +39,7 @@ done
 shot 05a_after_wrong 10
 adb shell input keyevent 82; sleep 3; adb shell input text 1234; adb shell input keyevent KEYCODE_ENTER; sleep 4
 adb shell locksettings clear --old 1234
-adb logcat -d > "$OUT/logcat.txt"
+adb logcat -d -s Intruder:* ActivityTaskManager:* > "$OUT/logcat.txt"
 adb shell am start -n $PKG/.MainActivity; sleep 3
 adb shell input swipe 540 1700 540 600 300; sleep 1
 $UI tap-exact "Intruder photos"; shot 05_photos_after_unlock 4

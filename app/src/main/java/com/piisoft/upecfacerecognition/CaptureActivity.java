@@ -15,6 +15,7 @@ import android.os.Bundle;
 import android.os.CancellationSignal;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -51,6 +52,7 @@ public class CaptureActivity extends AppCompatActivity {
         setShowWhenLocked(true);
         setContentView(R.layout.activity_capture);
         attempts = getIntent().getIntExtra(EXTRA_ATTEMPTS, 0);
+        Log.i("Intruder", "capture screen opened, attempts=" + attempts);
         main.postDelayed(this::complete, 12000); // hard limit
         startLocation();
         startCamera();
@@ -138,6 +140,7 @@ public class CaptureActivity extends AppCompatActivity {
             } catch (Exception ignored) { }
         }
         boolean alert = !(known && prefs.ignoreKnown()) || test;
+        Log.i("Intruder", "recorded photo=" + (p != null) + " location=" + (loc != null) + " face=" + face + " alert=" + alert);
         boolean mail = alert && prefs.sendEmail() && prefs.configured();
         Db.get(c).add(System.currentTimeMillis(), p == null ? null : p.getAbsolutePath(),
                 loc == null ? 0 : loc.getLatitude(), loc == null ? 0 : loc.getLongitude(),

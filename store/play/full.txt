@@ -1,0 +1,20 @@
+Find out who tried to unlock your phone. After wrong PIN, pattern or password attempts, Anti Theft Face Recognition takes a photo with the front camera, checks the face on your phone, and sends you the photo and the phone's location by email.
+
+📸 Intruder photo
+Choose 1, 2 or 3 wrong attempts. The app briefly opens the front camera over the lock screen and takes one photo.
+
+🙂 On-device face recognition
+Register your face (and, with their permission, people you trust). If the photo shows a recognized face, it's treated as a simple mistake – no alarm. An unknown face raises the intruder alert. Face templates never leave your phone.
+
+📍 Location + email
+The photo and a map link are emailed to you through your own Gmail, Outlook, Yahoo, Zoho or any email account.
+
+🔔 Transparent
+A notification every time, a list of all photos with time and place, and protection you can switch off at any time.
+
+🔒 Private
+• Photos and face templates are stored only in the app on your phone.
+• Nothing is sent to us. No ads, no tracking.
+• The device-admin permission is used only to notice wrong unlock attempts – the app cannot lock, wipe or change your phone.
+
+Use only on your own device. Originally created as an open project in the International Master in Biometrics (UPEC).
