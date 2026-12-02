@@ -30,6 +30,9 @@ for attempt in range(6):
         hit = [n for n in ns if want in (n["text"] + " " + n["desc"]).lower()]
         hit.sort(key=lambda n: 0 if n["cls"].endswith("Button") else 1)
         if hit: tap(hit[0]); print("tapped", hit[0]["text"] or hit[0]["desc"]); break
+    if cmd == "tap-exact":
+        hit = [n for n in ns if n["text"] == sys.argv[2]]
+        if hit: tap(hit[0]); print("tapped", hit[0]["text"]); break
     if cmd == "tap-cls":
         hit = [n for n in ns if sys.argv[2] in n["cls"]]
         if hit: tap(hit[0]); print("tapped", hit[0]["cls"]); break

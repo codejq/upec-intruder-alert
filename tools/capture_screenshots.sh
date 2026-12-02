@@ -18,18 +18,23 @@ adb emu geo fix -0.1278 51.5074
 adb shell am force-stop $PKG; adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1; sleep 5
 $UI tap-cls Switch; shot 03_ready 3
 $UI tap-text "test photo"; sleep 12
-$UI tap-text "Intruder photos"; shot 04_photos 4
+adb shell input swipe 540 1700 540 600 300; sleep 1
+$UI tap-exact "Intruder photos"; shot 04_photos 4
 adb shell input keyevent KEYCODE_BACK; sleep 1
+adb logcat -c
 # Real flow: set a PIN, lock, enter wrong PINs.
 adb shell locksettings set-pin 1234
-adb shell input keyevent KEYCODE_POWER; sleep 3
-adb shell input keyevent KEYCODE_WAKEUP; sleep 2
-adb shell input swipe 540 1800 540 600 300; sleep 2
-for i in 1 2; do adb shell input text 0000; adb shell input keyevent KEYCODE_ENTER; sleep 4; done
-sleep 12
+adb shell input keyevent KEYCODE_SLEEP; sleep 4
+adb shell input keyevent KEYCODE_WAKEUP; sleep 3
+adb shell input swipe 540 1900 540 500 300; sleep 3
+for i in 1 2 3; do adb shell input text 0000; sleep 1; adb shell input keyevent KEYCODE_ENTER; sleep 5; done
+shot 05a_after_wrong 10
 adb shell input text 1234; adb shell input keyevent KEYCODE_ENTER; sleep 4
 adb shell locksettings clear --old 1234
-adb shell am start -n $PKG/.PhotosActivity; shot 05_photos_after_unlock 4
+adb logcat -d > "$OUT/logcat.txt"
+adb shell am start -n $PKG/.MainActivity; sleep 3
+adb shell input swipe 540 1700 540 600 300; sleep 1
+$UI tap-exact "Intruder photos"; shot 05_photos_after_unlock 4
 adb shell cmd statusbar expand-notifications; shot 06_notification 3
 adb shell cmd statusbar collapse
 ls -la "$OUT"
