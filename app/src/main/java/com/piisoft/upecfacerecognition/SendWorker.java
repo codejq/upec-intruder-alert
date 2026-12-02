@@ -39,9 +39,7 @@ public class SendWorker extends Worker {
             try {
                 String when = DateFormat.getDateTimeInstance().format(new Date(x.time));
                 StringBuilder body = new StringBuilder(c.getString(R.string.mail_body, when, x.attempts));
-                body.append("
-
-").append(c.getString("?".equals(x.face) ? R.string.mail_face_unknown
+                body.append("\n\n").append(c.getString("?".equals(x.face) ? R.string.mail_face_unknown
                         : x.face == null ? R.string.mail_face_none : R.string.mail_face_known, x.face == null ? "" : x.face));
                 if (x.hasLocation()) body.append("\n\n").append(c.getString(R.string.mail_location, x.mapLink(), (int) x.acc));
                 body.append("\n\n— ").append(c.getString(R.string.app_name));
