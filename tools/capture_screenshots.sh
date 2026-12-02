@@ -19,7 +19,8 @@ adb shell am force-stop $PKG; adb shell monkey -p "$PKG" -c android.intent.categ
 $UI tap-cls Switch; shot 03_ready 3
 $UI tap-exact "Face recognition"; shot 03b_faces 3
 adb shell input keyevent KEYCODE_BACK; sleep 2
-$UI tap-text "test photo"; sleep 12
+adb shell input swipe 540 1700 540 900 300; sleep 1
+$UI tap-text "Take a test photo"; sleep 12
 adb shell input swipe 540 1700 540 600 300; sleep 1
 $UI tap-exact "Intruder photos"; shot 04_photos 4
 adb shell input keyevent KEYCODE_BACK; sleep 1
@@ -28,10 +29,12 @@ adb logcat -c
 adb shell locksettings set-pin 1234
 adb shell input keyevent KEYCODE_SLEEP; sleep 4
 adb shell input keyevent KEYCODE_WAKEUP; sleep 3
-adb shell input swipe 540 1900 540 500 300; sleep 3
-for i in 1 2 3; do adb shell input text 0000; sleep 1; adb shell input keyevent KEYCODE_ENTER; sleep 5; done
+for i in 1 2 3; do
+  adb shell input keyevent 82; sleep 3          # show the PIN pad
+  adb shell input text 0000; sleep 1; adb shell input keyevent KEYCODE_ENTER; sleep 6
+done
 shot 05a_after_wrong 10
-adb shell input text 1234; adb shell input keyevent KEYCODE_ENTER; sleep 4
+adb shell input keyevent 82; sleep 3; adb shell input text 1234; adb shell input keyevent KEYCODE_ENTER; sleep 4
 adb shell locksettings clear --old 1234
 adb logcat -d > "$OUT/logcat.txt"
 adb shell am start -n $PKG/.MainActivity; sleep 3
