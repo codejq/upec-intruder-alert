@@ -17,6 +17,8 @@ adb shell dpm set-active-admin $PKG/.AdminReceiver
 adb emu geo fix -0.1278 51.5074
 adb shell am force-stop $PKG; adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1; sleep 5
 $UI tap-cls Switch; shot 03_ready 3
+$UI tap-exact "Face recognition"; shot 03b_faces 3
+adb shell input keyevent KEYCODE_BACK; sleep 2
 $UI tap-text "test photo"; sleep 12
 adb shell input swipe 540 1700 540 600 300; sleep 1
 $UI tap-exact "Intruder photos"; shot 04_photos 4
