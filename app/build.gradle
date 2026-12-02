@@ -16,6 +16,8 @@ android {
         // Must stay above the last Play release (1.1).
         versionCode 20000 + vc
         versionName '2.0.0'
+        // Phones only: ML Kit + LiteRT native code for ARM (keeps the APK ~30 MB instead of 65 MB).
+        ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
     }
 
     signingConfigs {
