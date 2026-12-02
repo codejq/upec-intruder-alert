@@ -5,7 +5,7 @@ OUT=screenshots; mkdir -p "$OUT"
 PKG=com.piisoft.upecfacerecognition
 UI="python3 tools/ui.py"
 adb install -r "$(find out -name '*.apk' | head -1)"
-anr() { python3 tools/ui.py tap-exact "Wait" >/dev/null 2>&1 || true; }
+anr() { adb shell "uiautomator dump /sdcard/a.xml >/dev/null 2>&1; grep -q 'responding' /sdcard/a.xml" && python3 tools/ui.py tap-exact "Wait"; true; }
 shot() { sleep "${2:-3}"; anr; adb exec-out screencap -p > "$OUT/$1.png"; }
 sleep 30; anr
 adb shell settings put system screen_off_timeout 1800000
