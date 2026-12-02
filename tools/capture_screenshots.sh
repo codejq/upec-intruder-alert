@@ -26,6 +26,8 @@ $UI tap-text "Take a test photo"; sleep 12
 adb shell input swipe 540 1700 540 600 300; sleep 1
 $UI tap-exact "Intruder photos"; shot 04_photos 4
 adb shell input keyevent KEYCODE_BACK; sleep 1
+adb shell input swipe 540 900 540 1700 300; sleep 1
+$UI tap-text "1 wrong attempt"; sleep 1
 adb logcat -c
 anr
 # Real flow: set a PIN, lock, enter wrong PINs.
