@@ -36,8 +36,8 @@
     <string name="cancel">Cancel</string>
     <string name="delete">Delete</string>
     <string name="privacy_policy">Privacy policy</string>
-    <string name="app_name">Anti Theft Intruder Alert</string>
-    <string name="tagline">Photo + location after wrong unlock attempts</string>
+    <string name="app_name">Anti Theft Face Recognition</string>
+    <string name="tagline">Photo, face check and location after wrong unlocks</string>
     <string name="step_to">3. Send alerts to</string>
     <string name="send_to">Alert email</string>
     <string name="send_to_help">Where intruder photos are sent (usually your own address).</string>
@@ -63,10 +63,10 @@
     <string name="test">Take a test photo now</string>
     <string name="photos">Intruder photos</string>
     <string name="no_photos">No photos yet. Use "Take a test photo" to try it.</string>
-    <string name="home_note">Photos stay in this app\'s private storage on your phone and are only emailed to the address you set. A notification tells you each time a photo is taken. Turn protection off or remove the app at any time.</string>
+    <string name="home_note">Photos and face templates stay in this app\'s private storage on your phone. Photos are only emailed to the address you set; face templates are never sent anywhere. A notification tells you each time a photo is taken.</string>
     <string name="how_it_works">How it works</string>
     <string name="understand">I understand</string>
-    <string name="disclosure">This app helps you find out who tried to unlock YOUR phone.\n\n• With protection on, after the number of wrong PIN, pattern or password attempts you choose, the app briefly opens the front camera over the lock screen, takes one photo and records the phone\'s location.\n• The photo is saved only on this phone. If you set up an email account, the photo and a map link are emailed to your address through your own account.\n• A notification appears each time.\n\nUse it only on your own device. Do not use it to monitor other people. The app does not use face recognition and collects nothing for us.</string>
+    <string name="disclosure">This app helps you find out who tried to unlock YOUR phone.\n\n• With protection on, after the number of wrong PIN, pattern or password attempts you choose, the app briefly opens the front camera over the lock screen, takes one photo and records the phone\'s location.\n• Face recognition (optional): if you register your face, and with their consent the faces of people you trust, the photo is checked on this phone. Recognized faces don\'t trigger an alert. Face templates never leave the phone.\n• The photo is saved only on this phone. If you set up an email account, the photo and a map link are emailed to your address through your own account.\n• A notification appears each time.\n\nUse it only on your own device. Do not use it to monitor other people. Nothing is collected by us.</string>
     <string name="admin_explanation">Lets the app notice wrong unlock attempts so it can take an intruder photo. It cannot lock, wipe or change your device.</string>
     <string name="admin_disable_warning">Intruder alerts will stop working.</string>
     <string name="turn_off_admin">Remove device admin</string>
@@ -97,5 +97,37 @@
     <plurals name="wrong">
         <item quantity="one">%d wrong attempt</item>
         <item quantity="other">%d wrong attempts</item>
+    </plurals>
+    <string name="faces">Face recognition</string>
+    <string name="faces_none">Register your face so you don\'t get alerts when you mistype your own PIN.</string>
+    <string name="faces_summary">Recognized: %1$s. No alert for them.</string>
+    <string name="faces_intro">Register your face (and, with their permission, people you trust). After a wrong unlock attempt the photo is checked on this phone: a recognized face is treated as a simple mistake, an unknown face raises the intruder alert.\n\nOnly numeric face templates are stored, only on this phone. They are never uploaded or emailed, and the registration photos are not kept.</string>
+    <string name="ignore_known">No alert when a recognized face is in the photo</string>
+    <string name="recognized_people">Recognized people</string>
+    <string name="no_people">No one registered yet.</string>
+    <string name="add_me">Register my face</string>
+    <string name="add_trusted">Add a trusted person</string>
+    <string name="me">Me</string>
+    <string name="person_name">Name</string>
+    <string name="consent">Only add someone who agrees to have their face recognized by this app on your phone.</string>
+    <string name="continue_">Continue</string>
+    <string name="delete_person_q">Remove %1$s\'s face templates from this phone?</string>
+    <string name="enroll_title">Register face</string>
+    <string name="enroll_progress">Registering %1$s: %2$d of %3$d photos.\nLook at the camera in good light; turn your head slightly between photos.</string>
+    <string name="take_face_photo">Take photo</string>
+    <string name="camera_error">Camera is not available.</string>
+    <string name="no_face">No face found. Try again in better light.</string>
+    <string name="enroll_done">%1$s registered.</string>
+    <string name="notif_known_title">Wrong PIN – recognized face</string>
+    <string name="notif_known_text">It looked like %1$s, so no alert was sent.</string>
+    <string name="notif_test_known">Recognized: %1$s. Tap to see it.</string>
+    <string name="mail_face_unknown">Face check: UNKNOWN person (not one of your registered faces).</string>
+    <string name="mail_face_none">Face check: no face was visible in the photo.%1$s</string>
+    <string name="mail_face_known">Face check: looks like %1$s.</string>
+    <string name="face_unknown">Unknown face</string>
+    <string name="face_known">Recognized: %1$s</string>
+    <plurals name="templates">
+        <item quantity="one">%d face template</item>
+        <item quantity="other">%d face templates</item>
     </plurals>
 </resources>

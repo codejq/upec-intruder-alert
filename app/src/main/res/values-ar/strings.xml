@@ -36,8 +36,8 @@
     <string name="cancel">إلغاء</string>
     <string name="delete">حذف</string>
     <string name="privacy_policy">سياسة الخصوصية</string>
-    <string name="app_name">Anti Theft Intruder Alert</string>
-    <string name="tagline">صورة وموقع بعد محاولات فتح خاطئة</string>
+    <string name="app_name">Anti Theft Face Recognition</string>
+    <string name="tagline">صورة وتحقق من الوجه وموقع بعد محاولات فتح خاطئة</string>
     <string name="step_to">٣. إرسال التنبيهات إلى</string>
     <string name="send_to">بريد التنبيهات</string>
     <string name="send_to_help">العنوان الذي تُرسل إليه صور المتطفلين (غالبًا بريدك أنت).</string>
@@ -63,10 +63,10 @@
     <string name="test">التقاط صورة تجريبية الآن</string>
     <string name="photos">صور المتطفلين</string>
     <string name="no_photos">لا توجد صور بعد. جرّب «التقاط صورة تجريبية».</string>
-    <string name="home_note">تبقى الصور في التخزين الخاص بالتطبيق على جوالك، ولا تُرسل إلا إلى البريد الذي تحدده. يظهر إشعار في كل مرة تُلتقط فيها صورة. يمكنك إيقاف الحماية أو حذف التطبيق في أي وقت.</string>
+    <string name="home_note">تبقى الصور وقوالب الوجوه في التخزين الخاص بالتطبيق على جوالك. لا تُرسل الصور إلا إلى البريد الذي تحدده، ولا تُرسل قوالب الوجوه إلى أي مكان. يظهر إشعار في كل مرة تُلتقط فيها صورة.</string>
     <string name="how_it_works">كيف يعمل</string>
     <string name="understand">فهمت</string>
-    <string name="disclosure">يساعدك هذا التطبيق على معرفة من حاول فتح جوالك أنت.\n\n• عند تفعيل الحماية وبعد عدد المحاولات الخاطئة الذي تختاره، يفتح التطبيق الكاميرا الأمامية لحظيًا فوق شاشة القفل ويلتقط صورة واحدة ويسجل موقع الجوال.\n• تُحفظ الصورة على هذا الجوال فقط. وإذا أعددت حساب بريد تُرسل الصورة ورابط الخريطة إلى بريدك عبر حسابك أنت.\n• يظهر إشعار في كل مرة.\n\nاستخدمه على جهازك فقط ولا تستخدمه لمراقبة الآخرين. لا يستخدم التطبيق التعرف على الوجه ولا يجمع أي بيانات لنا.</string>
+    <string name="disclosure">يساعدك هذا التطبيق على معرفة من حاول فتح جوالك أنت.\n\n• عند تفعيل الحماية وبعد عدد المحاولات الخاطئة الذي تختاره، يفتح التطبيق الكاميرا الأمامية لحظيًا فوق شاشة القفل ويلتقط صورة واحدة ويسجل موقع الجوال.\n• التعرف على الوجه (اختياري): إذا سجّلت وجهك، ووجوه من تثق بهم بموافقتهم، تُفحص الصورة على هذا الجوال، ولا يُطلق تنبيه للوجوه المعروفة. قوالب الوجوه لا تغادر الجوال.\n• تُحفظ الصورة على هذا الجوال فقط، وإذا أعددت حساب بريد تُرسل الصورة ورابط الخريطة إلى بريدك عبر حسابك.\n• يظهر إشعار في كل مرة.\n\nاستخدمه على جهازك فقط ولا تستخدمه لمراقبة الآخرين. لا نجمع أي بيانات.</string>
     <string name="admin_explanation">يسمح للتطبيق بمعرفة محاولات الفتح الخاطئة لالتقاط صورة المتطفل. لا يستطيع قفل الجهاز أو مسحه أو تغيير أي شيء.</string>
     <string name="admin_disable_warning">ستتوقف تنبيهات المتطفلين.</string>
     <string name="turn_off_admin">إزالة مشرف الجهاز</string>
@@ -97,5 +97,37 @@
     <plurals name="wrong">
         <item quantity="one">محاولة خاطئة واحدة</item>
         <item quantity="other">%d محاولات خاطئة</item>
+    </plurals>
+    <string name="faces">التعرف على الوجه</string>
+    <string name="faces_none">سجّل وجهك حتى لا تصلك تنبيهات عندما تخطئ أنت في رمزك.</string>
+    <string name="faces_summary">يتم التعرف على: %1$s. بدون تنبيه لهم.</string>
+    <string name="faces_intro">سجّل وجهك (ووجوه من تثق بهم بعد موافقتهم). بعد محاولة فتح خاطئة تُفحص الصورة على هذا الجوال: الوجه المعروف يُعتبر خطأ بسيطًا، والوجه غير المعروف يطلق تنبيه المتطفل.\n\nتُحفظ فقط قوالب رقمية للوجوه وعلى هذا الجوال فقط، ولا تُرفع أو تُرسل بالبريد أبدًا، ولا تُحفظ صور التسجيل.</string>
+    <string name="ignore_known">بدون تنبيه عند ظهور وجه معروف في الصورة</string>
+    <string name="recognized_people">الأشخاص المعروفون</string>
+    <string name="no_people">لم يتم تسجيل أي شخص بعد.</string>
+    <string name="add_me">تسجيل وجهي</string>
+    <string name="add_trusted">إضافة شخص موثوق</string>
+    <string name="me">أنا</string>
+    <string name="person_name">الاسم</string>
+    <string name="consent">أضف فقط من يوافق على أن يتعرف هذا التطبيق على وجهه على جوالك.</string>
+    <string name="continue_">متابعة</string>
+    <string name="delete_person_q">حذف قوالب وجه %1$s من هذا الجوال؟</string>
+    <string name="enroll_title">تسجيل الوجه</string>
+    <string name="enroll_progress">تسجيل %1$s: %2$d من %3$d صور.\nانظر إلى الكاميرا في إضاءة جيدة، وحرّك رأسك قليلًا بين الصور.</string>
+    <string name="take_face_photo">التقاط صورة</string>
+    <string name="camera_error">الكاميرا غير متاحة.</string>
+    <string name="no_face">لم يتم العثور على وجه. حاول في إضاءة أفضل.</string>
+    <string name="enroll_done">تم تسجيل %1$s.</string>
+    <string name="notif_known_title">رمز خاطئ – وجه معروف</string>
+    <string name="notif_known_text">يبدو أنه %1$s، لذلك لم يُرسل تنبيه.</string>
+    <string name="notif_test_known">تم التعرف على: %1$s. اضغط لرؤيتها.</string>
+    <string name="mail_face_unknown">فحص الوجه: شخص غير معروف (ليس من الوجوه المسجلة).</string>
+    <string name="mail_face_none">فحص الوجه: لم يظهر وجه في الصورة.%1$s</string>
+    <string name="mail_face_known">فحص الوجه: يبدو أنه %1$s.</string>
+    <string name="face_unknown">وجه غير معروف</string>
+    <string name="face_known">تم التعرف على: %1$s</string>
+    <plurals name="templates">
+        <item quantity="one">قالب وجه واحد</item>
+        <item quantity="other">%d قوالب وجه</item>
     </plurals>
 </resources>

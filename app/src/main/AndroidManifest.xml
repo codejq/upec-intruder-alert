@@ -30,6 +30,8 @@
         </activity>
         <activity android:name=".AccountActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".PhotosActivity" android:exported="false" />
+        <activity android:name=".FacesActivity" android:exported="false" />
+        <activity android:name=".EnrollActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity
             android:name=".CaptureActivity"
             android:exported="false"

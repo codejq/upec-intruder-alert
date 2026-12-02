@@ -112,18 +112,38 @@ public class CaptureActivity extends AppCompatActivity {
         if (finished) return;
         finished = true;
         Context c = getApplicationContext();
-        Prefs prefs = new Prefs(c);
-        long now = System.currentTimeMillis();
-        boolean mail = prefs.sendEmail() && prefs.configured();
-        if (photo != null || location != null) {
-            Db.get(c).add(now, photo == null ? null : photo.getAbsolutePath(),
-                    location == null ? 0 : location.getLatitude(), location == null ? 0 : location.getLongitude(),
-                    location == null ? 0 : location.getAccuracy(), attempts, mail ? Db.PENDING : Db.LOCAL);
-            if (mail) SendWorker.enqueue(c);
-            notify(c, attempts, getIntent().getBooleanExtra(EXTRA_TEST, false));
-        }
+        File p = photo; Location loc = location;
+        boolean test = getIntent().getBooleanExtra(EXTRA_TEST, false);
+        int tries = attempts;
         finish();
         overridePendingTransition(0, 0);
+        if (p == null && loc == null) return;
+        // Face recognition runs on the phone, after the capture screen has closed.
+        Executors.newSingleThreadExecutor().execute(() -> record(c, p, loc, tries, test));
+    }
+
+    /** Saves the capture; known (enrolled) faces don't raise an alert. */
+    static void record(Context c, File p, Location loc, int attempts, boolean test) {
+        Prefs prefs = new Prefs(c);
+        String face = null;          // person's name, "?" = unknown face, null = no face / not checked
+        boolean known = false;
+        if (p != null && !Db.get(c).faces().isEmpty()) {
+            try {
+                float[] e = FaceEngine.get(c).embed(FaceEngine.load(p.getAbsolutePath(), 960));
+                if (e != null) {
+                    Object[] m = FaceEngine.match(c, e);
+                    known = m != null && (Float) m[1] >= FaceEngine.MATCH;
+                    face = known ? (String) m[0] : "?";
+                }
+            } catch (Exception ignored) { }
+        }
+        boolean alert = !(known && prefs.ignoreKnown()) || test;
+        boolean mail = alert && prefs.sendEmail() && prefs.configured();
+        Db.get(c).add(System.currentTimeMillis(), p == null ? null : p.getAbsolutePath(),
+                loc == null ? 0 : loc.getLatitude(), loc == null ? 0 : loc.getLongitude(),
+                loc == null ? 0 : loc.getAccuracy(), attempts, mail ? Db.PENDING : Db.LOCAL, face);
+        if (mail) SendWorker.enqueue(c);
+        notify(c, attempts, test, known ? face : null, alert);
     }
 
     static void channel(Context c) {
@@ -134,15 +154,17 @@ public class CaptureActivity extends AppCompatActivity {
     }
 
     @SuppressLint("MissingPermission")
-    private static void notify(Context c, int attempts, boolean test) {
+    private static void notify(Context c, int attempts, boolean test, String knownName, boolean alert) {
         if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(c, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return;
         channel(c);
         PendingIntent pi = PendingIntent.getActivity(c, 2, new Intent(c, PhotosActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         NotificationCompat.Builder n = new NotificationCompat.Builder(c, CHANNEL)
                 .setSmallIcon(R.drawable.ic_stat)
-                .setContentTitle(c.getString(test ? R.string.notif_test : R.string.notif_title))
-                .setContentText(test ? c.getString(R.string.notif_test_text) : c.getString(R.string.notif_text, attempts))
+                .setContentTitle(c.getString(test ? R.string.notif_test : alert ? R.string.notif_title : R.string.notif_known_title))
+                .setContentText(test ? (knownName != null ? c.getString(R.string.notif_test_known, knownName) : c.getString(R.string.notif_test_text))
+                        : alert ? c.getString(R.string.notif_text, attempts) : c.getString(R.string.notif_known_text, knownName))
+                .setPriority(alert ? NotificationCompat.PRIORITY_HIGH : NotificationCompat.PRIORITY_LOW)
                 .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
                 .setContentIntent(pi).setAutoCancel(true);
         NotificationManagerCompat.from(c).notify((int) (System.currentTimeMillis() % 100000), n.build());

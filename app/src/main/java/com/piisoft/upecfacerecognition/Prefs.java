@@ -32,6 +32,10 @@ public final class Prefs {
     public int threshold() { return sp.getInt("threshold", 2); }
     public void setThreshold(int v) { sp.edit().putInt("threshold", v).apply(); }
 
+    /** Don't raise an alert when the photo shows an enrolled (trusted) face. */
+    public boolean ignoreKnown() { return sp.getBoolean("ignore_known", true); }
+    public void setIgnoreKnown(boolean v) { sp.edit().putBoolean("ignore_known", v).apply(); }
+
     public boolean sendEmail() { return sp.getBoolean("send_email", true); }
     public void setSendEmail(boolean v) { sp.edit().putBoolean("send_email", v).apply(); }
 

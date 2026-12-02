@@ -61,6 +61,10 @@ public class MainActivity extends AppCompatActivity {
             if (!granted(Manifest.permission.CAMERA)) { askPerms.launch(perms()); return; }
             startActivity(new Intent(this, CaptureActivity.class).putExtra(CaptureActivity.EXTRA_TEST, true));
         });
+        findViewById(R.id.cardFaces).setOnClickListener(v -> {
+            if (!granted(Manifest.permission.CAMERA)) { askPerms.launch(perms()); return; }
+            startActivity(new Intent(this, FacesActivity.class));
+        });
         findViewById(R.id.cardPhotos).setOnClickListener(v -> startActivity(new Intent(this, PhotosActivity.class)));
         findViewById(R.id.menu).setOnClickListener(v -> {
             PopupMenu m = new PopupMenu(this, v);
@@ -120,6 +124,9 @@ public class MainActivity extends AppCompatActivity {
         step(steps, R.string.step_email, mail ? 0 : R.string.step_email_text, mail, () -> startActivity(new Intent(this, AccountActivity.class)));
         if (mail) ((TextView) steps.getChildAt(steps.getChildCount() - 1).findViewById(R.id.text)).setText(getString(R.string.email_to, prefs.to()));
 
+        java.util.Map<String, Integer> people = Db.get(this).people();
+        ((TextView) findViewById(R.id.facesText)).setText(people.isEmpty() ? getString(R.string.faces_none)
+                : getString(R.string.faces_summary, android.text.TextUtils.join(", ", people.keySet())));
         int n = Db.get(this).list(null).size();
         ((TextView) findViewById(R.id.photosText)).setText(getResources().getQuantityString(R.plurals.photos, n, n));
     }

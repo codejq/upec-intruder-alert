@@ -70,7 +70,8 @@ public class PhotosActivity extends AppCompatActivity {
                 int st = Db.SENT.equals(x.status) ? R.string.st_sent : Db.PENDING.equals(x.status) ? R.string.st_pending
                         : Db.FAILED.equals(x.status) ? R.string.st_failed : R.string.st_local;
                 String line = (x.attempts > 0 ? getResources().getQuantityString(R.plurals.wrong, x.attempts, x.attempts) : getString(R.string.test_photo))
-                        + " · " + getString(st);
+                        + " · " + getString(st)
+                        + (x.face == null ? "" : "\n" + ("?".equals(x.face) ? getString(R.string.face_unknown) : getString(R.string.face_known, x.face)));
                 ((TextView) v.findViewById(R.id.line1)).setText(line);
                 TextView loc = v.findViewById(R.id.location);
                 loc.setVisibility(x.hasLocation() ? View.VISIBLE : View.GONE);
