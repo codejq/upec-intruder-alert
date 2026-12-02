@@ -1,0 +1,37 @@
+# One-off: converts the Apache-2.0 MobileFaceNet (sirius-ai/MobileFaceNet_TF) frozen graph to TFLite.
+name: Convert face model
+on: workflow_dispatch
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install "tensorflow==2.15.*" numpy
+      - name: Convert
+        run: |
+          curl -sL -o model.pb https://github.com/sirius-ai/MobileFaceNet_TF/raw/master/arch/pretrained_model/MobileFaceNet_9925_9680.pb
+          curl -sL -o LICENSE-MobileFaceNet_TF https://raw.githubusercontent.com/sirius-ai/MobileFaceNet_TF/master/LICENSE
+          cat > convert.py <<'PY'
+          import tensorflow as tf, numpy as np
+          conv = tf.compat.v1.lite.TFLiteConverter.from_frozen_graph(
+              'model.pb', input_arrays=['input'], output_arrays=['embeddings'],
+              input_shapes={'input': [1, 112, 112, 3]})
+          conv.optimizations = [tf.lite.Optimize.DEFAULT]   # dynamic-range quantization
+          open('mobilefacenet.tflite', 'wb').write(conv.convert())
+          it = tf.lite.Interpreter('mobilefacenet.tflite'); it.allocate_tensors()
+          i, o = it.get_input_details()[0], it.get_output_details()[0]
+          print('input', i['shape'], i['dtype'], 'output', o['shape'], o['dtype'])
+          x = (np.random.rand(1, 112, 112, 3).astype('float32') * 255 - 127.5) / 128
+          it.set_tensor(i['index'], x); it.invoke()
+          print('emb norm', float(np.linalg.norm(it.get_tensor(o['index']))))
+          PY
+          python convert.py
+          ls -la
+      - uses: actions/upload-artifact@v4
+        with:
+          name: model
+          path: |
+            mobilefacenet.tflite
+            LICENSE-MobileFaceNet_TF
